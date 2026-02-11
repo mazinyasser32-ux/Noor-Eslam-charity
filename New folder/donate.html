@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التبرع | جمعية نور الإسلام الخيرية بدمليج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#f3f6f6;line-height:1.7;position:relative;}
+.container{width:92%;max-width:1200px;margin:auto;}
+/* HEADER */
+header{
+  background:#fff;
+  padding:12px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  position:sticky; top:0; z-index:100;
+}
+nav{display:flex;justify-content:space-between;align-items:center;}
+nav h2{color:#0b6b5a;}
+nav ul{list-style:none;display:flex;gap:15px;}
+nav ul li a{text-decoration:none;color:#0b6b5a;font-weight:600;padding:6px 12px;border-radius:6px;}
+nav ul li a:hover{background:#0b6b5a;color:#fff;}
+
+/* PAGE HEADER */
+.page-header{
+  background:linear-gradient(90deg,#0b6b5a,#0e8b75);
+  color:#fff;
+  padding:50px 0;
+  text-align:center;
+}
+.page-header h1{font-size:32px;margin-bottom:10px;}
+.page-header p{margin-top:12px;font-size:16px;}
+
+/* DONATION */
+.donation-section{padding:45px 0;}
+.donation-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.donation-card{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+  text-align:center;
+  position:relative;
+}
+.donation-card img{width:130px;margin-bottom:15px;}
+.donation-card h3{color:#0b6b5a;margin-bottom:15px;}
+.copy-btn{
+  padding:12px 22px;
+  background:#0b6b5a;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.1000s;
+  font-size:16px;
+}
+.copy-btn:hover{background:#09705f;}
+.note{text-align:center;margin-top:30px;color:#555;font-size:15px;}
+
+/* POPUP COPY EFFECT */
+#copyPopup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#0b6b5a;
+  color:#fff;
+  padding:20px 35px;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:700;
+  display:none;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  z-index:9999;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .page-header h1{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <h2>جمعية نور الإسلام الخيرية بدمليج</h2>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="projects.html">مشاريعنا</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <h1>التبرع</h1>
+    <p>تبرعك يساهم في تغيير حياة إنسان</p>
+    <p>عن أبي هُريرة رضي الله عنه : أَنَّ رسولَ اللَّه ﷺ قَالَ: مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ للَّهِ إِلَّا رَفَعَهُ اللَّهُ </p>
+  </div>
+</section>
+
+<section class="donation-section">
+  <div class="container">
+    <div class="donation-grid">
+      <!-- Vodafone Cash -->
+      <div class="donation-card">
+        <img src="images.png" alt="Vodafone Cash">
+        <h3>التبرع عبر فودافون كاش</h3>
+        <button class="copy-btn" onclick="copyDonation('vodafone')">نسخ رقم التبرع</button>
+      </div>
+
+      <!-- InstaPay -->
+      <div class="donation-card">
+        <img src="19_2024-638683406312773338-277.jpg" alt="InstaPay">
+        <h3>التبرع عبر إنستاباي</h3>
+        <button class="copy-btn" onclick="copyDonation('instapay')">نسخ رقم التبرع</button>
+      </div>
+    </div>
+
+    <p class="note">جزاكم الله خيرًا ❤️</p>
+  </div>
+</section>
+
+<div id="copyPopup">تم نسخ الرقم✅ يرجى تأكيد التبرع على نفس الرقم عن طريق واتس </div>
+
+
+<script>
+// جلب الأرقام من localStorage
+function getDonationNumbers(){
+  const nums = JSON.parse(localStorage.getItem("donationNumbers")) || {vodafone:"01017907806", instapay:"01208012876"};
+  return nums;
+}
+
+// نسخ الرقم وعرض popup
+function copyDonation(method){
+  const nums = getDonationNumbers();
+  const number = method==='vodafone' ? nums.vodafone : nums.instapay;
+  navigator.clipboard.writeText(number).then(()=>{
+    const popup = document.getElementById("copyPopup");
+    popup.style.display="block";
+    setTimeout(()=>{popup.style.display="none";},1500);
+  });
+}
+</script>
+
+</body>
+</html>
+
+

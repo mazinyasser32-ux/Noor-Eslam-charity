@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب التطوع - جمعية نور الإسلام الخيرية بدمليج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #f3f6f6;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: #333;
+}
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+h2 {
+  text-align: center;
+  color: #0b6b5a;
+  margin-bottom: 25px;
+}
+.form-group {
+  margin-bottom: 18px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #0b6b5a;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #0b6b5a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.submit-btn:hover {
+  background: #09705f;
+}
+.success-msg {
+  display: none;
+  margin-top: 15px;
+  padding: 10px;
+  background: #d4edda;
+  color: #155724;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+@media(max-width:500px){
+  .container{padding:20px;}
+  .submit-btn{font-size:14px;}
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo', sans-serif;
+}
+body{
+  background:#f3f6f6;
+  line-height:1.7;
+}
+.container{
+  width:92%;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* HEADER */
+header{
+  background:#fff;
+  padding:12px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h2{color:#0b6b5a;}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:15px;
+}
+nav ul li a{
+  text-decoration:none;
+  color:#0b6b5a;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:6px;
+}
+nav ul li a:hover{
+  background:#0b6b5a;
+  color:#fff;
+}
+
+.contact-info, form{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+}
+
+form .form-group{margin-bottom:18px;}
+form label{display:block;margin-bottom:6px;font-weight:600;}
+form input, form textarea{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+form textarea{height:120px;resize:none;}
+</style>
+
+<header>
+  <div class="container">
+    <nav>
+      <h2>جمعية نور الإسلام الخيرية بدمليج</h2>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="projects.html">مشاريعنا</a></li>
+        <li><a href="donate.html">التبرع</a></li>
+        <li><a href="volunteer.html">التطوع</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>طلب التطوع</h2>
+
+  <form onsubmit="submitVolunteer(event)">
+    <div class="form-group">
+      <label>الاسم بالكامل</label>
+      <input type="text" id="volName" required>
+    </div>
+
+    <div class="form-group">
+      <label>رقم الهاتف</label>
+      <!-- التعديل الوحيد هنا -->
+      <input 
+        type="tel" 
+        id="volPhone" 
+        required
+        pattern="[0-9]{11}"
+        maxlength="11"
+        inputmode="numeric">
+    </div>
+
+    <div class="form-group">
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="volEmail">
+    </div>
+
+    <div class="form-group">
+      <label>نوع التطوع</label>
+      <select id="volType" required>
+        <option value="">اختر نوع التطوع</option>
+        <option>تنظيم فعاليات</option>
+        <option>توزيع مساعدات</option>
+        <option>أعمال إدارية</option>
+        <option>دعم طبي</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>رسالة</label>
+      <textarea id="volMessage" placeholder="اكتب رسالة أو ملاحظة..."></textarea>
+    </div>
+
+    <button class="submit-btn">إرسال الطلب</button>
+    <div class="success-msg" id="volSuccessMsg">تم إرسال طلب التطوع بنجاح ✅</div>
+  </form>
+</div>
+
+<script>
+function submitVolunteer(e){
+  e.preventDefault();
+  const name = document.getElementById("volName").value.trim();
+  const phone = document.getElementById("volPhone").value.trim();
+  const email = document.getElementById("volEmail").value.trim();
+  const type = document.getElementById("volType").value;
+  const message = document.getElementById("volMessage").value.trim();
+  const timestamp = new Date().toLocaleString();
+
+  if(!name || !phone || !type) { 
+    alert("الرجاء ملء الحقول المطلوبة"); 
+    return; 
+  }
+  
+  const requests = JSON.parse(localStorage.getItem("volRequests")||"[]");
+  requests.push({name, phone, email, type, message, timestamp});
+  localStorage.setItem("volRequests", JSON.stringify(requests));
+
+  const successMsg = document.getElementById("volSuccessMsg");
+  successMsg.style.display="block";
+  setTimeout(()=>{ successMsg.style.display="none"; }, 4000);
+
+  document.getElementById("volName").value="";
+  document.getElementById("volPhone").value="";
+  document.getElementById("volEmail").value="";
+  document.getElementById("volType").value="";
+  document.getElementById("volMessage").value="";
+}
+</script>
+
+</body>
+</html>
+
